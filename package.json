@@ -1,0 +1,19 @@
+{
+ "name": "finance-atlas",
+ "type": "module",
+ "private": true,
+ "version": "1.0.0",
+ "packageManager": "pnpm@11.25.0",
+ "scripts": {
+  "dev": "astro dev",
+  "build": "node --test tests/*.test.mjs && astro build && node tools/offline.mjs",
+  "preview": "astro preview"
+ },
+ "dependencies": {
+  "@astrojs/mdx": "^8.2.1",
+  "@supabase/supabase-js": "^2.121.0",
+  "astro": "^7.5.3",
+  "gsap": "^3.15.1",
+  "lucide": "^1.95.0"
+ }
+}

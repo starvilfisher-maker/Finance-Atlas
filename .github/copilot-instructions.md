@@ -1,0 +1,1 @@
+请读取根目录 AGENTS.md 和 docs/HANDOFF.md。保持中文详解、推导、具体案例与图像交互并存。先核实制度生效范围及原始来源，再修改正文、术语、图谱、实验、自测、Word 和维护记录。参考 docs/TEACHING.md、docs/DESIGN.md、docs/SOURCES.md。不要提交笔记或密钥，不添加疑问分级或补课任务。构建与检查使用 pnpm build 和 tests/browser.py。

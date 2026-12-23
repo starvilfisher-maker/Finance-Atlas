@@ -1,0 +1,34 @@
+---
+import Intro from '../content/intro.mdx'
+import '../theme.css'
+import art from '../landscape.svg?raw'
+import book from '../content/book.json'
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#f8f7f0"/><title>Finance Atlas · 金融研习图册</title>
+<meta name="description" content="从电机厂到交易所，学习金融市场、货币银行、资产定价与风险管理。"/>
+<link rel="manifest" href="./manifest.webmanifest"/><link rel="icon" href="./icon.svg"/><link rel="apple-touch-icon" href="./192.png"/>
+<script is:inline>try {document.documentElement.dataset.theme=localStorage.faTheme||'day'}catch{}</script>
+</head>
+<body>
+<a href="#main" class="skip">跳至正文</a>
+<header><div class="wrap head">
+<a class="brand" href="#/"><img src="./icon.svg" alt="" width="35" height="35"/>Finance Atlas</a>
+<nav aria-label="主导航"><a href="#/">首页</a><a href="#/library">课程</a><a href="#/map">图谱</a><a href="#/lab">实验室</a><a href="#/history">案例</a><a href="#/dict">词典</a></nav>
+<div class="actions"><button id="find" aria-label="搜索课程与术语" title="搜索 Ctrl K"><i data-lucide="search"></i></button><button id="night" aria-label="切换深浅主题"><i data-lucide="moon"></i></button><a href="#/me" title="我的书房" aria-label="我的书房"><i data-lucide="bookmark"></i></a></div>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<template id="home"><div class="hero"><div class="vista" aria-hidden="true" set:html={art}></div><div class="wrap"><div class="intro">
+<div class="eyebrow"><b></b>FINANCIAL MARKETS　 /　VOL. 01</div>
+<h1>金融市场<span>研习图册</span></h1>
+<Intro/>
+<div class="cta"><a class="primary" id="resume" href="#/read/1">开始学习 <i data-lucide="arrow-right"></i></a><a href="#/map"><i data-lucide="network"></i> 探索知识图谱</a></div>
+</div></div></div></template>
+<noscript><div class="wrap"><h1>金融市场学习手册</h1><a href="./Finance-Atlas.docx">下载 Word 全册</a>{book.lessons.map(x=><article><h2>{x.title}</h2><p>{x.lead}</p>{x.body.map(([h,b])=><section><h3>{h}</h3><p>{b}</p></section>)}</article>)}</div></noscript>
+<footer><div class="wrap"><span>Finance Atlas　/　金融通识 · 教学案例不构成投资建议</span><a href="./Finance-Atlas.docx" download>下载 Word 手册 ↗</a><a href="https://github.com/starvilfisher-maker/Finance-Atlas">GitHub ↗</a></div></footer>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog><div id="toast" role="status"></div>
+<script>import '../app.js'</script>
+</body></html>
