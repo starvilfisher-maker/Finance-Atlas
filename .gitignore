@@ -8,5 +8,6 @@ __pycache__
 ~$*
 *.local.json
 *.private
+*.private*.json
 test-results
 tools/plate.png

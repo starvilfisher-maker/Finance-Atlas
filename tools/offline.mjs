@@ -1,6 +1,8 @@
 import {readdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 const files=readdirSync('dist',{recursive:true,withFileTypes:true}).filter(d=>d.isFile()).map(d=>(d.parentPath+'/'+d.name).replaceAll('\\','/').slice(5)).filter(f=>!['sw.js','.nojekyll'].includes(f))
+// Refuse accidental publication when someone stores a shelf backup in public/.
+if(files.some(f=>/\.private[^/]*\.json$/i.test(f))) throw new Error('请把书房备份移出 public 目录，再重新构建。')
 const hash=createHash('sha256')
 for(const f of files)hash.update(f).update(readFileSync('dist/'+f))
 const version=hash.digest('hex').slice(0,14)
